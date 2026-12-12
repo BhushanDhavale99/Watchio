@@ -1,4 +1,4 @@
- <div align="center">
+<div align="center">
 
 <img src="client/public/brand/watchio-w.png" alt="Watchio Logo" width="140" />
 
@@ -25,7 +25,6 @@ Built with a modern web stack, Watchio combines an immersive interface with pers
 | 🎬 **Explore the Cinematic World** | Discover trending, popular, and top-rated movies and TV series. |
 | 🔎 **Find Your Next Favourite** | Search titles effortlessly and explore results using advanced filters. |
 | 📚 **Your Personal Watchlist** | Organize your entertainment into Completed and Plan to Watch. |
-| 🧠 **Discover What You'll Love** | Get personalized recommendations based on your viewing activity. |
 | 🏆 **Your Top 3 Picks** | Showcase your three favourite titles in a ranked collection. |
 | 👤 **Your Watchio Profile** | Manage your profile, avatar, and personal entertainment activity. |
 | 🔐 **Your Personal Space** | Create an account and securely access your personalized Watchio experience. |
@@ -40,11 +39,22 @@ Compare two movies, TV series, or seasons through detailed, confidence-adjusted 
 
 <div align="center">
 
-<img src="docs/images/watchio-comparison.png" alt="Watchio Comparison Engine" width="100%" />
+<img src="./docs/images/watchio-comparison.png" alt="Watchio Comparison Engine" width="100%" />
 
 *The Watchio head-to-head comparison experience.*
 
 </div>
+
+## 🧠 Special Feature — Watchio Recommendations
+
+Discover movies and TV series through a hybrid recommendation system that considers:
+
+- **Content Similarity:** Finds titles with similar characteristics.
+- **Viewing Activity:** Uses completed titles from your watchlist.
+- **Co-Watch Patterns:** Identifies titles commonly enjoyed together.
+- **Bayesian Scoring:** Improves recommendation reliability.
+
+A smarter way to discover what to watch next.
 
 ## 🛠️ Tech Stack
 
