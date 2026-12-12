@@ -1,0 +1,21 @@
+{
+  "name": "watchio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Watchio — Cinematic Entertainment Discovery & Comparison Platform",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c magenta,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "lint": "npm --prefix client run lint && npm --prefix server run lint",
+    "test": "npm --prefix server run test && npm --prefix client run test",
+    "test:client": "npm --prefix client run test",
+    "test:integration": "npm --prefix server run test:integration"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

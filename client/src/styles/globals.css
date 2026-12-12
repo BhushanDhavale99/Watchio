@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./discover-hero-fix.css";
+
+@theme inline {
+  --color-watchio-bg: var(--watchio-bg-main);
+  --color-watchio-secondary: var(--watchio-bg-secondary);
+  --color-watchio-card: var(--watchio-bg-card);
+  --color-watchio-elevated: var(--watchio-bg-elevated);
+  --color-watchio-violet: var(--watchio-violet);
+  --color-watchio-blue: var(--watchio-blue);
+  --color-watchio-pink: var(--watchio-pink);
+  --color-watchio-text: var(--watchio-text-primary);
+  --color-watchio-muted: var(--watchio-text-secondary);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  html {
+    background-color: var(--watchio-bg-main);
+    color: var(--watchio-text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--watchio-bg-main);
+    color: var(--watchio-text-primary);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--watchio-text-primary);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--watchio-violet);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--watchio-bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--watchio-bg-elevated);
+  border-radius: 9999px;
+  border: 1px solid var(--watchio-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--watchio-violet);
+}
+
+/* Hide scrollbars inside horizontal media tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reusable Watchio Gradient & Surface Utilities */
+.watchio-gradient-brand {
+  background: var(--watchio-gradient-brand);
+}
+
+.watchio-gradient-text {
+  background: var(--watchio-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.watchio-glow-violet {
+  background: var(--watchio-gradient-glow-violet);
+}
+
+.watchio-glow-blue {
+  background: var(--watchio-gradient-glow-blue);
+}
+
+.watchio-hero-overlay {
+  background: var(--watchio-gradient-overlay);
+}
+
+.watchio-card-gradient-border {
+  position: relative;
+  background:
+    linear-gradient(var(--watchio-bg-card), var(--watchio-bg-card)) padding-box,
+    linear-gradient(135deg, rgba(139, 92, 246, 0.7), rgba(56, 189, 248, 0.6)) border-box;
+  border: 1px solid transparent;
+}
+
+/* Subtle Border Beam keyframe for selected cards (Magic UI inspired) */
+@keyframes watchio-border-beam {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+.animate-watchio-beam {
+  animation: watchio-border-beam var(--beam-duration, 9s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-watchio-beam {
+    animation: none !important;
+  }
+}
+
+/* Keep autofilled inputs matching the dark theme while preserving Tailwind focus rings */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--watchio-text-primary);
+  caret-color: var(--watchio-text-primary);
+  -webkit-box-shadow:
+    0 0 0 1000px var(--watchio-bg-secondary) inset,
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow, 0 0 #0000);
+  box-shadow:
+    0 0 0 1000px var(--watchio-bg-secondary) inset,
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow, 0 0 #0000);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+

@@ -1,0 +1,130 @@
+/* Comparison battle arena: self-contained, transform/opacity-only animation. No libraries. */
+.battle-stage{--s:1;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid rgba(139,92,246,.35);
+  background:radial-gradient(120% 90% at 50% 0%,#1a1038 0%,#0b0c1d 55%,#06070f 100%);color:#F8FAFC;padding:48px 10px 24px;min-height:440px;
+  --ax:clamp(26px,7vw,40px);--fw:clamp(104px,29vw,132px);--cw:clamp(44px,12vw,56px);--lx:6px}
+@media (min-width:768px){.meter-row{justify-content:space-between}.battle-stage{padding:52px 28px 28px;min-height:480px;--ax:88px;--fw:210px;--cw:150px;--lx:18px}}
+.battle-stage *{box-sizing:border-box}
+.battle-bg{position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(rgba(139,92,246,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.08) 1px,transparent 1px);background-size:44px 44px;
+  mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.battle-fighters{position:relative;display:grid;grid-template-columns:var(--fw) var(--cw) var(--fw);justify-content:center;justify-items:center;align-items:start;gap:8px;z-index:2}
+@media (min-width:768px){.battle-fighters{gap:12px}}
+.fighter{--side:1;--clash-tf:translateX(calc(var(--side)*var(--ax))) scale(1.04);position:relative;width:var(--fw);min-width:0;display:flex;flex-direction:column;gap:8px;align-items:stretch;will-change:transform,opacity;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+.fighter[data-side="a"]{--side:1}.fighter[data-side="b"]{--side:-1}
+.fighter-poster{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.14);background:#0d0f22;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.fighter-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.fighter[data-side="a"] .fighter-poster{border-color:rgba(56,189,248,.65);box-shadow:0 0 28px rgba(56,189,248,.25),0 10px 30px rgba(0,0,0,.5)}
+.fighter[data-side="b"] .fighter-poster{border-color:rgba(236,72,153,.65);box-shadow:0 0 28px rgba(236,72,153,.25),0 10px 30px rgba(0,0,0,.5)}
+.fighter-tag{font-size:10px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fighter[data-side="a"] .fighter-tag{color:#38BDF8}.fighter[data-side="b"] .fighter-tag{color:#F472B6}
+.fighter-title{font-family:var(--font-display,system-ui);font-weight:800;font-size:14px;line-height:1.2;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (min-width:768px){.fighter-title{font-size:15px}}
+.fighter-sub{font-size:12px;color:#A1A1AA}
+.meter{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.meter-fill{height:100%;width:100%;transform-origin:left center;transform:scaleX(0);border-radius:inherit;will-change:transform}
+.fighter[data-side="a"] .meter-fill{background:linear-gradient(90deg,#0ea5e9,#38BDF8)}
+.fighter[data-side="b"] .meter-fill{background:linear-gradient(90deg,#ec4899,#F472B6)}
+.meter-row span:first-child{display:none}
+@media (min-width:768px){.meter-row span:first-child{display:inline}}
+.meter-row{display:flex;justify-content:center;align-items:baseline;font-size:11px;color:#A1A1AA;letter-spacing:.12em;text-transform:uppercase;min-height:20px}
+.meter-num{font-family:var(--font-display,system-ui);font-weight:800;font-size:20px;color:#F8FAFC;letter-spacing:0;font-variant-numeric:tabular-nums}
+.battle-center{position:relative;display:flex;align-items:center;justify-content:center;width:100%;align-self:center;z-index:3}
+.battle-emblem{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2b1659,#120a2a);border:2px solid #8B5CF6;box-shadow:0 0 28px rgba(139,92,246,.7);color:#F8FAFC;transition:opacity .35s ease,transform .35s ease}
+.battle-emblem svg{width:22px;height:22px}
+@media (min-width:768px){.battle-emblem{width:54px;height:54px}.battle-emblem svg{width:30px;height:30px}}
+.battle-callout{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;text-align:center;white-space:nowrap;
+  font-family:var(--font-display,system-ui);font-weight:900;font-size:clamp(34px,9vw,84px);letter-spacing:.06em;text-transform:uppercase;opacity:0;
+  background:linear-gradient(180deg,#fff,#fca5a5 60%,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(239,68,68,.6))}
+.battle-callout.small{font-size:clamp(15px,3.4vw,24px);letter-spacing:.26em;top:auto;bottom:18px;transform:translateX(-50%);background:none;color:#fca5a5;-webkit-background-clip:border-box;filter:none}
+.battle-ring{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;z-index:1;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 200vmax rgba(127,29,29,.42),inset 0 0 60px 8px rgba(239,68,68,.8),0 0 40px 6px rgba(239,68,68,.7);border:2px solid rgba(252,165,165,.9)}
+.battle-speed{position:absolute;inset:-20%;z-index:1;pointer-events:none;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.07) 22px 24px)}
+.fx{position:absolute;left:50%;top:50%;pointer-events:none;z-index:5;opacity:0}
+.fx-flash{inset:0;left:0;top:0;background:radial-gradient(circle at 50% 50%,#fff 0%,rgba(196,181,253,.85) 25%,transparent 65%);z-index:7}
+.fx-shock{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 30px 6px rgba(139,92,246,.9)}
+.fx-spark{width:5px;height:22px;margin:-11px 0 0 -2.5px;border-radius:3px;background:linear-gradient(#fff,#fbbf24 60%,transparent)}
+.fx-ember{width:6px;height:6px;margin:0;border-radius:50%;background:#fb923c;box-shadow:0 0 10px 3px rgba(251,146,60,.8)}
+.fx-rays{width:900px;height:900px;margin:-450px 0 0 -450px;top:42%;border-radius:50%;z-index:-1;
+  background:repeating-conic-gradient(from 0deg,rgba(251,191,36,.28) 0 6deg,transparent 6deg 18deg);mask-image:radial-gradient(circle,#000 0,transparent 60%)}
+.fx-confetti{width:8px;height:14px;top:-30px;margin:0;border-radius:2px}
+.fx-smoke{inset:0;left:0;top:0;z-index:4;background:radial-gradient(60% 50% at 50% 55%,rgba(148,163,184,.35),transparent 70%);filter:blur(14px)}
+.battle-banner{position:relative;z-index:6;margin:30px auto 0;text-align:center;opacity:0;min-height:62px;padding-inline:8px;transition:opacity .35s ease}
+.battle-banner-title{font-family:var(--font-display,system-ui);font-weight:900;font-size:clamp(26px,6vw,52px);letter-spacing:.1em;line-height:1.05}
+.battle-banner[data-kind="a_wins"] .battle-banner-title,.battle-banner[data-kind="b_wins"] .battle-banner-title{background:linear-gradient(180deg,#fff7d6,#fbbf24 55%,#d97706);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(251,191,36,.55))}
+.battle-banner[data-kind="tie"] .battle-banner-title{color:#C4B5FD;filter:drop-shadow(0 4px 18px rgba(139,92,246,.6))}
+.battle-banner[data-kind="insufficient_data"] .battle-banner-title{color:#CBD5E1}
+.battle-banner-sub{margin-top:6px;font-size:13px;color:#A1A1AA;max-width:46ch;margin-inline:auto}
+.battle-crown{position:absolute;left:50%;top:-38px;margin-left:-20px;width:40px;height:40px;color:#fbbf24;opacity:0;z-index:8;filter:drop-shadow(0 4px 12px rgba(251,191,36,.8))}
+@media (min-width:768px){.battle-crown{top:-40px;margin-left:-22px;width:44px;height:44px}}
+.battle-controls{position:relative;z-index:9;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.battle-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(8,9,18,.7);color:#F8FAFC;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.battle-btn:hover{border-color:#8B5CF6}.battle-btn:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+.battle-btn svg{width:14px;height:14px}
+.sr-only-battle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- final role styling (identical end state for verdict and done) ---------- */
+.battle-stage[data-phase="verdict"] .fighter[data-role="winner"],.battle-stage[data-phase="done"] .fighter[data-role="winner"]{transform:scale(1.07);opacity:1;z-index:4}
+.battle-stage[data-phase="verdict"] .fighter[data-role="winner"] .fighter-poster,.battle-stage[data-phase="done"] .fighter[data-role="winner"] .fighter-poster{border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.35),0 0 60px 10px rgba(251,191,36,.55),0 14px 34px rgba(0,0,0,.6)}
+.battle-stage[data-phase="verdict"] .fighter[data-role="loser"],.battle-stage[data-phase="done"] .fighter[data-role="loser"]{transform:translate(calc(var(--side)*-1*var(--lx)),0) rotate(calc(var(--side)*-4deg)) scale(.92);opacity:.78;filter:grayscale(1) brightness(.55);z-index:1}
+.battle-stage[data-phase="verdict"] .fighter[data-role="draw"],.battle-stage[data-phase="done"] .fighter[data-role="draw"]{transform:none;opacity:1;z-index:2}
+.battle-stage[data-phase="verdict"] .fighter[data-role="draw"] .fighter-poster,.battle-stage[data-phase="done"] .fighter[data-role="draw"] .fighter-poster{border-color:#C4B5FD;box-shadow:0 0 36px 4px rgba(139,92,246,.6),0 10px 30px rgba(0,0,0,.5)}
+.battle-stage[data-phase="verdict"] .fighter[data-role="void"],.battle-stage[data-phase="done"] .fighter[data-role="void"]{transform:none;opacity:.88;filter:saturate(.45) brightness(.8);z-index:2}
+.battle-stage[data-phase="verdict"] .battle-banner,.battle-stage[data-phase="done"] .battle-banner{opacity:1}
+.battle-stage[data-phase="verdict"] .battle-emblem,.battle-stage[data-phase="done"] .battle-emblem{opacity:0;transform:scale(.85)}
+.battle-stage[data-phase="verdict"] .meter-fill{transition:transform 1s cubic-bezier(.22,1,.36,1);transform:scaleX(var(--fill,0))}
+.battle-stage[data-phase="done"] .meter-fill{transition:transform .25s ease-out;transform:scaleX(var(--fill,0))}
+.battle-stage[data-phase="done"] .battle-crown{opacity:1}
+.battle-stage[data-phase="verdict"] .fighter[data-role="winner"] .fx-rays{opacity:.85;animation:rays-reveal 1.45s cubic-bezier(.22,1,.36,1) forwards}
+.battle-stage[data-phase="done"] .fighter[data-role="winner"] .fx-rays{opacity:.85;transform:rotate(27deg) scale(1);animation:none}
+
+/* ---------- animation timeline ---------- */
+.battle-stage[data-phase="charging"] .battle-ring{animation:ring-close 1.3s cubic-bezier(.5,0,.3,1) forwards}
+.battle-stage[data-phase="clash"] .battle-ring{opacity:0}
+.battle-stage[data-phase="charging"] .battle-speed{animation:speed 1.3s linear forwards}
+.battle-stage[data-phase="charging"] .fighter-poster{animation:approach 1.3s cubic-bezier(.6,0,.9,.4) forwards}
+.battle-stage[data-phase="clash"] .fighter-poster{transform:var(--clash-tf);animation:struggle .16s linear .45s infinite alternate}
+.battle-stage[data-phase="verdict"] .fighter-poster{animation:settle .7s ease-out backwards}
+.battle-stage[data-phase="charging"] .battle-emblem{animation:emblem-in 1.3s ease-out forwards}
+.battle-stage[data-phase="clash"] .battle-emblem{animation:emblem-hit .5s ease-out forwards}
+.battle-stage[data-phase="charging"] .battle-callout[data-k="ready"]{animation:callout .6s ease-out forwards}
+.battle-stage[data-phase="charging"] .battle-callout[data-k="fight"]{animation:callout .7s ease-out .62s forwards}
+.battle-stage[data-phase="clash"] .battle-callout[data-k="wait"]{animation:fade-in .3s ease-out 1.2s forwards}
+.battle-stage[data-phase="clash"]{animation:shake .5s ease-out}
+.battle-stage[data-phase="clash"] .fx-flash{animation:flash .55s ease-out}
+.battle-stage[data-phase="clash"] .fx-shock{animation:shock 1s ease-out forwards}
+.battle-stage[data-phase="clash"] .fx-shock[data-n="2"]{animation-delay:.18s}
+.battle-stage[data-phase="clash"] .fx-spark{animation:spark .8s cubic-bezier(.1,.7,.3,1) forwards}
+.battle-stage[data-phase="clash"] .fx-ember{animation:ember 1.6s ease-out forwards}
+.battle-stage[data-phase="verdict"] .fighter[data-role="winner"]{animation:winner-pop .65s cubic-bezier(.2,1.4,.4,1) backwards}
+.battle-stage[data-phase="verdict"] .fighter[data-role="loser"]{animation:loser-fall .85s cubic-bezier(.22,1,.36,1) backwards}
+.battle-stage[data-phase="verdict"] .fighter[data-role="draw"]{animation:draw-pulse .85s ease-in-out}
+.battle-stage[data-phase="verdict"] .fighter[data-role="void"]{animation:void-settle .55s ease-out backwards}
+.battle-stage[data-phase="verdict"] .battle-banner{animation:banner-in .55s cubic-bezier(.2,1.2,.4,1) .15s backwards}
+.battle-stage[data-phase="verdict"] .battle-crown{animation:crown-drop .75s cubic-bezier(.3,1.5,.5,1) .3s forwards}
+.battle-stage[data-phase="verdict"] .fx-confetti{animation:confetti 1.45s linear forwards}
+.battle-stage[data-phase="verdict"][data-outcome="insufficient_data"] .fx-smoke,.battle-stage[data-phase="done"][data-outcome="insufficient_data"] .fx-smoke{opacity:1;transition:opacity .7s ease}
+@keyframes ring-close{0%{opacity:0;transform:scale(1)}15%{opacity:1}100%{opacity:1;transform:scale(.07)}}
+@keyframes speed{0%{opacity:0;transform:translateX(0)}30%{opacity:1}100%{opacity:0;transform:translateX(-120px)}}
+@keyframes approach{0%{transform:translateX(0)}55%{transform:translateX(calc(var(--side)*-.12*var(--ax))) scale(1)}100%{transform:var(--clash-tf)}}
+@keyframes struggle{from{transform:var(--clash-tf)}to{transform:translateX(calc(var(--side)*var(--ax) + var(--side)*3px)) translateY(calc(var(--side)*-2px)) scale(1.04)}}
+@keyframes emblem-in{0%{transform:scale(.4) rotate(-90deg);opacity:0}60%{opacity:1}100%{transform:scale(1.15) rotate(0)}}
+@keyframes emblem-hit{0%{transform:scale(1.15)}30%{transform:scale(2.2);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes callout{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes shake{0%,100%{transform:translate(0,0)}10%{transform:translate(-9px,5px)}25%{transform:translate(8px,-6px)}40%{transform:translate(-6px,-4px)}60%{transform:translate(5px,5px)}80%{transform:translate(-3px,2px)}}
+@keyframes flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@keyframes shock{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(9)}}
+@keyframes spark{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scaleY(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d)*-1)) scaleY(.3)}}
+@keyframes ember{0%{opacity:0;transform:translate(var(--x),40px)}15%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) + 20px),-240px)}}
+@keyframes winner-pop{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.07);opacity:1}}
+@keyframes loser-fall{0%{transform:scale(1);opacity:1}100%{transform:translate(calc(var(--side)*-1*var(--lx)),0) rotate(calc(var(--side)*-4deg)) scale(.92);opacity:.78}}
+@keyframes draw-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes void-settle{0%{transform:scale(1.02);opacity:1}100%{transform:none;opacity:.88}}
+@keyframes settle{0%{transform:var(--clash-tf)}100%{transform:none}}
+@keyframes banner-in{0%{opacity:0;transform:translateY(24px) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes crown-drop{0%{opacity:0;transform:translateY(-70px) rotate(-18deg) scale(1.6)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes rays-reveal{0%{opacity:0;transform:rotate(-18deg) scale(.88)}25%{opacity:.85}100%{opacity:.85;transform:rotate(27deg) scale(1)}}
+@keyframes confetti{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(520px) rotate(var(--r))}}
+
+@media (prefers-reduced-motion:reduce){.battle-stage *,.battle-stage{animation:none !important;transition:none !important}.fx,.battle-ring,.battle-speed,.battle-callout{display:none !important}}
+.battle-stage[data-reduced] *,.battle-stage[data-reduced]{animation:none !important;transition:none !important}
+.battle-stage[data-reduced] .fx,.battle-stage[data-reduced] .battle-ring,.battle-stage[data-reduced] .battle-speed,.battle-stage[data-reduced] .battle-callout{display:none !important}

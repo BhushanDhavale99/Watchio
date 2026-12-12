@@ -1,0 +1,80 @@
+/*
+ * Watchio featured hero: show the complete TMDB backdrop.
+ *
+ * The previous hero used a short, very wide section plus object-cover.
+ * A 16:9 TMDB backdrop inside a ~2.8:1 container is necessarily cropped
+ * vertically. This gives the hero the same aspect ratio as the source image
+ * on desktop and lets the image render at its natural 16:9 composition.
+ */
+.watchio-featured-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 640px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The image itself must not use object-cover: that would crop it again. */
+.watchio-featured-hero .watchio-featured-backdrop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* Keep the content readable without hiding the upper part of the artwork. */
+.watchio-featured-hero .watchio-featured-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(8, 9, 18, 0.96) 0%,
+      rgba(8, 9, 18, 0.78) 42%,
+      rgba(8, 9, 18, 0.24) 100%),
+    linear-gradient(180deg,
+      rgba(8, 9, 18, 0.10) 0%,
+      rgba(8, 9, 18, 0.20) 58%,
+      rgba(8, 9, 18, 0.94) 100%);
+}
+
+/* At narrower widths, preserve the full artwork and allow the hero to grow
+   vertically for the stacked text and poster. */
+@media (max-width: 1023px) {
+  .watchio-featured-hero {
+    aspect-ratio: auto;
+    min-height: 680px;
+  }
+
+  .watchio-featured-hero .watchio-featured-backdrop {
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .watchio-featured-hero .watchio-featured-overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(8, 9, 18, 0.18) 0%,
+        rgba(8, 9, 18, 0.64) 38%,
+        rgba(8, 9, 18, 0.98) 100%);
+  }
+}
+
+@media (max-width: 639px) {
+  .watchio-featured-hero {
+    min-height: 620px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watchio-featured-hero *,
+  .watchio-featured-hero *::before,
+  .watchio-featured-hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

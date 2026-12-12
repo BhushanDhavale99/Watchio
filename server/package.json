@@ -1,0 +1,26 @@
+{
+  "name": "watchio-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express.js lightweight backend server shell for Watchio",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "lint": "eslint .",
+    "test": "node --test tests/backend.unit.test.js tests/tmdb.unit.test.js tests/tmdb.responseCache.unit.test.js tests/watchlist.unit.test.js tests/comparison.unit.test.js tests/comparison.server.unit.test.js tests/topPicks.unit.test.js tests/omdb.cache.unit.test.js tests/recommendations.unit.test.js tests/recommendations.service.test.js tests/recommendations.http.test.js tests/profile.phase10.test.js",
+    "test:integration": "node --test tests/supabase.integration.test.js tests/tmdb.integration.test.js",
+    "tmdb:check": "node scripts/tmdb-discover-check.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "eslint": "^9.21.0",
+    "globals": "^16.0.0"
+  }
+}
