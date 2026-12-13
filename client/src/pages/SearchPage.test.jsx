@@ -113,6 +113,17 @@ afterEach(() => {
 })
 
 describe('SearchPage', () => {
+  it('omits the Catalog Search & Filters badge, intro description, and genre helper text while keeping the heading', async () => {
+    renderSearch('/search')
+
+    expect(screen.getByRole('heading', { name: 'Search Movies & TV Series' })).toBeTruthy()
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Action' })).toBeTruthy())
+
+    expect(screen.queryByText(/Catalog Search & Filters/i)).toBeNull()
+    expect(screen.queryByText(/Search TMDB titles by name or browse with multi-genre OR filters/i)).toBeNull()
+    expect(screen.queryByText(/Genres match any of your selections/i)).toBeNull()
+  })
+
   it('hydrates filters from URL, supports multi-genre OR chips, drops incompatible movie-only genres on TV switch, and clears all', async () => {
     const srcDir = path.dirname(fileURLToPath(import.meta.url))
     const srcText = fs.readFileSync(path.resolve(srcDir, './SearchPage.jsx'), 'utf8')

@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom'
 import { Search as SearchIcon, SlidersHorizontal, Film, Tv, RefreshCw } from 'lucide-react'
 import { PageContainer } from '@/components/layout/PageContainer'
 import { Card } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SearchInput } from '@/components/ui/input'
 import { SegmentedControl, FilterChip, RemovableChip } from '@/components/ui/tabs'
@@ -266,18 +265,11 @@ export default function SearchPage() {
   ]
 
   return (
-    <PageContainer className="py-10 sm:py-14 space-y-8">
-      <div className="mx-auto max-w-2xl space-y-3 text-center">
-        <Badge variant="secondary">
-          <SearchIcon className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Catalog Search &amp; Filters</span>
-        </Badge>
+    <PageContainer className="py-6 sm:py-8 space-y-6">
+      <div className="mx-auto max-w-2xl text-center">
         <h1 className="text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">
           Search Movies &amp; TV Series
         </h1>
-        <p className="text-sm text-[#A1A1AA]">
-          Search TMDB titles by name or browse with multi-genre OR filters, release year, language, rating, and sort order.
-        </p>
       </div>
 
       {/* Search & Filter Panel */}
@@ -313,7 +305,7 @@ export default function SearchPage() {
         )}
 
         {/* Genre Chips */}
-        <div className="space-y-2 border-t border-white/[0.06] pt-4">
+        <div className="border-t border-white/[0.06] pt-4">
           {/* Animation (genre 16) is a normal genre; only anime-identified titles are excluded server-side. */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9CA3AF] shrink-0">
@@ -346,12 +338,6 @@ export default function SearchPage() {
               />
             ))}
           </div>
-
-          {type === 'all' && visibleGenres.length > 0 && (
-            <p className="text-[11px] text-[#9CA3AF]">
-              Genres match any of your selections (OR). A genre that exists only for movies or only for TV limits results to that type.
-            </p>
-          )}
         </div>
 
         {/* Select Controls: Year, Original Language, Min Rating, Sort */}
