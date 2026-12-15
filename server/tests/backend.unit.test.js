@@ -1073,4 +1073,46 @@ describe('Phase 11 Hardening & Launch Verification', () => {
     assert.equal('stack' in parsed, false)
     assert.equal('details' in parsed, false)
   })
+
+  it('redirects GET / to the Vite frontend in development while keeping production root SPA serving intact', async () => {
+    const srv = await new Promise((resolve) => {
+      const s = app.listen(0, () => resolve(s))
+    })
+    try {
+      const base = `http://127.0.0.1:${srv.address().port}`
+      const rootRes = await fetch(`${base}/`, { redirect: 'manual' })
+      assert.equal(rootRes.status, 302)
+      assert.equal(rootRes.headers.get('location'), 'http://localhost:5173/')
+
+      const healthRes = await fetch(`${base}/api/v1/health`)
+      assert.equal(healthRes.status, 200)
+    } finally {
+      await new Promise((resolve) => srv.close(resolve))
+    }
+
+    const appUrl = new URL('../app.js', import.meta.url).href
+    const prodScript = `
+      import app from ${JSON.stringify(appUrl)};
+      const srv = app.listen(0, async () => {
+        const res = await fetch('http://127.0.0.1:' + srv.address().port + '/', { redirect: 'manual' });
+        console.log('PROD_ROOT=' + JSON.stringify({ status: res.status, location: res.headers.get('location'), ct: res.headers.get('content-type') }));
+        srv.close();
+      });
+    `
+    const out = execFileSync(process.execPath, ['--input-type=module', '-e', prodScript], {
+      env: { ...process.env, NODE_ENV: 'production' },
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe']
+    })
+    const line = out.trim().split('\n').find((l) => l.startsWith('PROD_ROOT='))
+    const prod = JSON.parse(line.slice(10))
+    assert.equal(prod.location, null)
+    const distIndex = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist/index.html')
+    if (fs.existsSync(distIndex)) {
+      assert.equal(prod.status, 200)
+      assert.ok(prod.ct?.includes('text/html'))
+    } else {
+      assert.notEqual(prod.status, 302)
+    }
+  })
 })

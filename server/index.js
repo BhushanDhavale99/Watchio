@@ -5,6 +5,20 @@ const server = app.listen(env.PORT, () => {
   console.log(
     `[Watchio Server] Express shell listening at http://localhost:${env.PORT} (${env.NODE_ENV})`
   )
+  if (!env.IS_PROD) {
+    console.log(`[Watchio Server] Frontend dev URL: ${env.CLIENT_URL}/`)
+  }
+})
+
+server.on('error', (err) => {
+  if (err?.code === 'EADDRINUSE') {
+    console.error(
+      `[Watchio Server] Port ${env.PORT} is already in use. Stop the existing process on port ${env.PORT} before running Watchio.`
+    )
+  } else {
+    console.error('[Watchio Server] Failed to start:', err)
+  }
+  process.exit(1)
 })
 
 function shutdown(signal) {

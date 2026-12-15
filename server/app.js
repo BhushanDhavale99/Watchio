@@ -34,6 +34,13 @@ app.use(
 app.use(express.json({ limit: '100kb' }))
 app.use(express.urlencoded({ extended: true, limit: '100kb' }))
 
+// Development convenience: opening the backend root redirects to Vite.
+if (!env.IS_PROD) {
+  app.get('/', (_req, res) => {
+    return res.redirect(302, `${env.CLIENT_URL}/`)
+  })
+}
+
 // Mount versioned REST API routes (/api/v1/*)
 app.use('/api', apiRouter)
 
